@@ -55,3 +55,18 @@ function closeApp() {
 setInterval(() => {
     document.getElementById('clock').innerText = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
 }, 1000);
+async function loadFiles() {
+    const res = await fetch('/api/files/browse'); // Python endpoint using os.listdir()
+    const data = await res.json();
+    const list = document.getElementById('file-list');
+    list.innerHTML = data.files.map(f => `<li>${f}</li>`).join('');
+}
+async function startCamera() {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    const video = document.createElement('video');
+    video.srcObject = stream;
+    video.play();
+    document.getElementById('app-content').appendChild(video);
+}
+
+
